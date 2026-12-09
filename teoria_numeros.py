@@ -1,3 +1,38 @@
+
+
+def preparar_segmentos(segmentos, distancias):
+    """
+    Organiza os dados recebidos do Módulo A
+    em dicionários utilizados pelo Módulo B.
+    """
+
+    if len(segmentos) != len(distancias):
+        raise ValueError(
+            "A quantidade de segmentos e distâncias é diferente."
+        )
+
+    dados = []
+
+    for segmento, distancia in zip(segmentos, distancias):
+        identificador, a, b, raio = segmento
+        id_distancia, ponto_a, ponto_b, comprimento = distancia
+
+        if identificador != id_distancia:
+            raise ValueError(
+                f"Identificadores incompatíveis: "
+                f"{identificador} e {id_distancia}."
+            )
+
+        dados.append({
+            "id": identificador,
+            "comprimento": comprimento,
+            "raio": raio
+        })
+
+    return dados
+
+
+
 def criar_classes_modulares(segmentos, modulo=7):
     """
     Agrupa os segmentos em classes de congruência.
@@ -6,10 +41,7 @@ def criar_classes_modulares(segmentos, modulo=7):
     if modulo <= 0:
         raise ValueError("O módulo deve ser positivo.")
 
-    classes = {}
-
-    for j in range(modulo):
-        classes[j] = []
+    classes = {j: [] for j in range(modulo)}
 
     for segmento in segmentos:
         identificador = segmento["id"]
@@ -59,10 +91,7 @@ def casa_dos_pombos(total_segmentos, numero_classes):
     if numero_classes <= 0:
         raise ValueError("O número de classes deve ser positivo.")
 
-    # Calcula o teto da divisão usando apenas inteiros.
-    limite = (total_segmentos + numero_classes - 1) // numero_classes
-
-    return limite
+    return (total_segmentos + numero_classes - 1) // numero_classes
 
 
 def analisar_classes(classes):
@@ -82,16 +111,13 @@ def analisar_classes(classes):
             raio_medio = 0
 
         else:
-            soma_comprimentos = sum(
-                segmento["comprimento"] for segmento in segmentos
-            )
+            comprimento_medio = sum(
+                s["comprimento"] for s in segmentos
+            ) / quantidade
 
-            soma_raios = sum(
-                segmento["raio"] for segmento in segmentos
-            )
-
-            comprimento_medio = soma_comprimentos / quantidade
-            raio_medio = soma_raios / quantidade
+            raio_medio = sum(
+                s["raio"] for s in segmentos
+            ) / quantidade
 
         resultados[classe] = {
             "quantidade": quantidade,
@@ -100,3 +126,59 @@ def analisar_classes(classes):
         }
 
     return resultados
+
+
+def algoritmo_euclides(a, b):
+    """Calcula o MDC usando o algoritmo de Euclides."""
+    a = abs(a)
+    b = abs(b)
+
+    while b != 0:
+        resto = a % b
+        a = b
+        b = resto
+
+    return a
+
+
+def euclides_estendido(a, b):
+    """Retorna MDC(a, b) e os coeficientes x e y de Bezout."""
+    if b == 0:
+        return a, 1, 0
+
+    mdc, x1, y1 = euclides_estendido(b, a % b)
+
+    x = y1
+    y = x1 - (a // b) * y1
+
+    return mdc, x, y
+
+
+def inverso_modular(a, modulo):
+    """Calcula o inverso modular de a."""
+    mdc, x, y = euclides_estendido(a, modulo)
+
+    if mdc != 1:
+        raise ValueError("O inverso modular não existe.")
+
+    return x % modulo
+
+
+def resolver_tcr(a, m, b, n):
+    """Resolve duas congruências pelo Teorema Chinês dos Restos."""
+    if m <= 0 or n <= 0:
+        raise ValueError("Os módulos devem ser positivos.")
+
+    mdc = algoritmo_euclides(m, n)
+
+    if mdc != 1:
+        raise ValueError("Os módulos precisam ser coprimos.")
+
+    # Calcula o inverso de m módulo n.
+    inverso = inverso_modular(m, n)
+
+    # Calcula a solução do sistema.
+    k = ((b - a) * inverso) % n
+    solucao = (a + m * k) % (m * n)
+
+    return solucao, m * n

@@ -2,10 +2,13 @@
 import unittest
 
 from teoria_numeros import (
+    preparar_segmentos,
     criar_classes_modulares,
     validar_particao,
     casa_dos_pombos,
-    analisar_classes
+    analisar_classes,
+    algoritmo_euclides,
+    resolver_tcr
 )
 
 
@@ -20,6 +23,17 @@ class TestTeoriaNumeros(unittest.TestCase):
         {"id": 8, "comprimento": 2.0, "raio": 0.5},
         {"id": 14, "comprimento": 3.0, "raio": 1.0}
     ]
+
+    def test_algoritmo_euclides(self):
+        resultado = algoritmo_euclides(4, 5)
+        self.assertEqual(resultado, 1)
+
+
+    def test_teorema_chines_dos_restos(self):
+        solucao, modulo = resolver_tcr(1, 4, 2, 5)
+
+        self.assertEqual(solucao, 17)
+        self.assertEqual(modulo, 20)
 
     def test_criar_classes(self):
         classes = criar_classes_modulares(self.segmentos)
@@ -46,9 +60,29 @@ class TestTeoriaNumeros(unittest.TestCase):
         resultados = analisar_classes(classes)
 
         self.assertEqual(resultados[0]["quantidade"], 3)
+
         self.assertAlmostEqual(
-            resultados[0]["comprimento_medio"], 3.1666666667
+            resultados[0]["comprimento_medio"],
+            3.1666666667
         )
+
+    def test_preparar_segmentos(self):
+        segmentos = [
+            (0, 1, 2, 0.8),
+            (1, 2, 3, 0.6)
+        ]
+
+        distancias = [
+            (0, 1, 2, 2.5),
+            (1, 2, 3, 3.2)
+        ]
+
+        resultado = preparar_segmentos(segmentos, distancias)
+
+        self.assertEqual(len(resultado), 2)
+        self.assertEqual(resultado[0]["id"], 0)
+        self.assertEqual(resultado[0]["raio"], 0.8)
+        self.assertEqual(resultado[0]["comprimento"], 2.5)
 
 
 if __name__ == "__main__":

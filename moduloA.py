@@ -107,24 +107,36 @@ def processar(nome):
     return Pontos, segmentos, distancias, pontos_medios
 
 
-modelos = {}
-for nome in TABELA1:
-    print("\n=====", nome, "=====")
-    modelos[nome] = processar(nome)
 
-cabecalho = ["arquivo", "pontos", "segmentos", "terminais", "bifurcacoes", "confere_tabela1", "topologia_ok"]
-print()
-for linha in [cabecalho] + consolidada:
-    print("{:<22}{:>8}{:>11}{:>11}{:>13}{:>17}{:>14}".format(*map(str, linha)))
+if __name__ == "__main__":
 
-with open("tabela_consolidada.csv", "w", newline="") as saida:
-    escritor = csv.writer(saida)
-    escritor.writerow(cabecalho)
-    escritor.writerows(consolidada)
+    modelos = {}
 
-Pontos, segmentos, distancias, pontos_medios = modelos["tree3D_Nterm016.vtk"]
-with open("segmentos_Nterm016.csv", "w", newline="") as saida:
-    escritor = csv.writer(saida)
-    escritor.writerow(["id", "u", "v", "raio", "comprimento", "xm", "ym", "zm"])
-    for i, a, b, r in segmentos:
-        escritor.writerow([i, a, b, r, distancias[i][3], *pontos_medios[i]])
+    for nome in TABELA1:
+        print("\n=====", nome, "=====")
+        modelos[nome] = processar(nome)
+
+    cabecalho = ["arquivo", "pontos", "segmentos", "terminais",
+                 "bifurcacoes", "confere_tabela1", "topologia_ok"]
+
+    print()
+    for linha in [cabecalho] + consolidada:
+        print("{:<22}{:>8}{:>11}{:>11}{:>13}{:>17}{:>14}".format(
+            *map(str, linha)
+        ))
+
+    with open("tabela_consolidada.csv", "w", newline="") as saida:
+        escritor = csv.writer(saida)
+        escritor.writerow(cabecalho)
+        escritor.writerows(consolidada)
+
+    Pontos, segmentos, distancias, pontos_medios = modelos["tree3D_Nterm016.vtk"]
+
+    with open("segmentos_Nterm016.csv", "w", newline="") as saida:
+        escritor = csv.writer(saida)
+        escritor.writerow(["id", "u", "v", "raio", "comprimento", "xm", "ym", "zm"])
+
+        for i, a, b, r in segmentos:
+            escritor.writerow([
+                i, a, b, r, distancias[i][3], *pontos_medios[i]
+            ])
