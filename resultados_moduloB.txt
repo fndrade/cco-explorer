@@ -1,0 +1,76 @@
+
+Processando tree3D_Nterm128.vtk...
+Confere com a Tabela 1: True
+Topologia confere: True
+
+=======================================================
+MÓDULO B0 - Nterm128
+=======================================================
+Total de segmentos: 255
+Partição válida: True
+Soma das quantidades das classes: 255
+A soma confere com o total: True
+Limite inferior pela casa dos pombos: 37
+Tamanho da maior classe: 37
+O limite foi verificado: True
+
+Resultados por classe:
+
+Classe C0:
+  Quantidade: 37
+  Comprimento médio: 0.005630
+  Raio médio: 0.359824
+
+Classe C1:
+  Quantidade: 37
+  Comprimento médio: 0.005118
+  Raio médio: 0.337685
+
+Classe C2:
+  Quantidade: 37
+  Comprimento médio: 0.004802
+  Raio médio: 0.367951
+
+Classe C3:
+  Quantidade: 36
+  Comprimento médio: 0.006386
+  Raio médio: 0.347266
+
+Classe C4:
+  Quantidade: 36
+  Comprimento médio: 0.005050
+  Raio médio: 0.364652
+
+Classe C5:
+  Quantidade: 36
+  Comprimento médio: 0.005234
+  Raio médio: 0.368113
+
+Classe C6:
+  Quantidade: 36
+  Comprimento médio: 0.005629
+  Raio médio: 0.328085
+
+=======================================================
+TRILHA 1 - Nterm128
+=======================================================
+mdc(4, 5) = 1
+Solução pelo TCR: i = 17 (mod 20)
+As duas seleções são iguais: True
+Quantidade de segmentos: 12
+Comprimento médio: 0.005327
+Raio médio: 0.358877
+
+Processando tree3D_Nterm512.vtk...
+Confere com a Tabela 1: True
+Topologia confere: True
+
+=======================================================
+TRILHA 1 - Nterm512
+=======================================================
+mdc(4, 5) = 1
+Solução pelo TCR: i = 17 (mod 20)
+As duas seleções são iguais: True
+Quantidade de segmentos: 51
+Comprimento médio: 0.003326
+Raio médio: 0.242302

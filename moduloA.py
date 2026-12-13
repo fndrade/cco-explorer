@@ -2,6 +2,8 @@ import vtk
 import numpy as np
 import math
 import csv
+import argparse
+import os
 
 TABELA1 = {
     "tree3D_Nterm016.vtk": (32, 31, 16, 15),
@@ -17,9 +19,21 @@ TABELA1 = {
 consolidada = []
 
 
-def processar(nome):
+def pasta_de_entrada():
+    """Lê a opção --entrada da linha de comando (pasta dos arquivos VTK)."""
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--entrada", default="dados_modelos3D",
+                        help="pasta com os seis arquivos VTK")
+    return parser.parse_args().entrada
+
+
+def processar(nome, entrada="dados_modelos3D"):
+    caminho = os.path.join(entrada, nome)
+    if not os.path.isfile(caminho):
+        raise FileNotFoundError(f"arquivo não encontrado: {caminho}")
+
     reader = vtk.vtkPolyDataReader()
-    reader.SetFileName("dados_modelos3D/" + nome)
+    reader.SetFileName(caminho)
     reader.Update()
     dados = reader.GetOutput()
     Pontos = []
@@ -41,7 +55,7 @@ def processar(nome):
     assert raio_vtk is not None, "arquivo sem o atributo raio"
     assert raio_vtk.GetNumberOfTuples() == dados.GetNumberOfLines(), "quantidade de raios diferente da de segmentos"
 
-    with open("dados_modelos3D/" + nome) as arquivo:
+    with open(caminho) as arquivo:
         for texto in arquivo:
             partes = texto.split()
             if partes and partes[0] == "POINTS":
@@ -110,11 +124,12 @@ def processar(nome):
 
 if __name__ == "__main__":
 
+    entrada = pasta_de_entrada()
     modelos = {}
 
     for nome in TABELA1:
         print("\n=====", nome, "=====")
-        modelos[nome] = processar(nome)
+        modelos[nome] = processar(nome, entrada)
 
     cabecalho = ["arquivo", "pontos", "segmentos", "terminais",
                  "bifurcacoes", "confere_tabela1", "topologia_ok"]

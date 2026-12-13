@@ -1,5 +1,3 @@
-
-
 def preparar_segmentos(segmentos, distancias):
     """
     Organiza os dados recebidos do Módulo A

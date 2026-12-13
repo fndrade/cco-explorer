@@ -1,0 +1,7 @@
+arquivo,pontos,segmentos,terminais,bifurcacoes,confere_tabela1,topologia_ok
+tree3D_Nterm016.vtk,32,31,16,15,True,True
+tree3D_Nterm032.vtk,64,63,32,31,True,True
+tree3D_Nterm064.vtk,128,127,64,63,True,True
+tree3D_Nterm128.vtk,256,255,128,127,True,True
+tree3D_Nterm256.vtk,512,511,256,255,True,True
+tree3D_Nterm512.vtk,1024,1023,512,511,True,True
